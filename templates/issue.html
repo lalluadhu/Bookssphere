@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Issue Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>📚 Booksphere</h2>
+        <a href="/admin">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/members">Members</a>
+        <a href="/issue" class="active">Issue Book</a>
+       <a href="/return">Return Book</a>
+        <a href="/loans">Loan History</a>
+        <form action="/logout" method="POST">
+    <button class="logout-btn">Logout</button>
+</form>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Issue Book</h1>
+        <p>Issue a book to a registered library member</p>
+
+        <div class="form-container">
+
+            <form method="POST">
+
+                <label>Select Book</label>
+
+                <select name="book_id" required>
+                    <option value="">Choose a book</option>
+
+                    {% for book in books %}
+                    <option value="{{ book.book_id }}">
+                        {{ book.Title }} ({{ book.available_copies }} available)
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <label>Select Member</label>
+
+                <select name="member_id" required>
+                    <option value="">Choose a member</option>
+
+                    {% for member in members %}
+                    <option value="{{ member.member_id }}">
+                        {{ member.member_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <label>Issue Date</label>
+                <input type="date" name="issue_date" required>
+
+                <label>Due Date</label>
+                <input type="date" name="due_date" required>
+
+                <button type="submit">Issue Book</button>
+
+            </form>
+
+            {% if message %}
+                <p class="message">{{ message }}</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+       <h2>📚 BookSphere</h2>
+<p style="color: #94a3b8; margin-bottom: 25px;">
+    Student Portal
+</p>
+
+        <a href="/student-dashboard" class="active">Dashboard</a>
+        <a href="#books">Browse Books</a>
+        <a href="#history">My Loan History</a>
+        <form action="/logout" method="POST">
+    <button class="logout-btn">Logout</button>
+</form>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Welcome, {{ student.member_name }}!</h1>
+        <p>Welcome to your digital library.</p>
+
+        <h2 id="books">Browse Books</h2>
+
+        <input type="text" id="bookSearch"
+               placeholder="Search books or authors..."
+               onkeyup="searchBooks()"
+               class="student-search">
+
+        <table id="bookTable">
+
+            <thead>
+                <tr>
+                    <th>Book ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Language</th>
+                    <th>Available Copies</th>
+                    <th>Availability</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for book in books %}
+
+                <tr>
+                    <td>{{ book.book_id }}</td>
+                    <td>{{ book.Title }}</td>
+                    <td>{{ book.Author }}</td>
+                    <td>{{ book.category }}</td>
+                    <td>{{ book.language }}</td>
+                    <td>{{ book.available_copies }}</td>
+
+                    <td>
+                        {% if book.available_copies > 0 %}
+                            <span class="available">Available</span>
+                        {% else %}
+                            <span class="unavailable">Unavailable</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        <h2 id="history">My Loan History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for loan in loans %}
+
+                <tr>
+                    <td>{{ loan.Title }}</td>
+                    <td>{{ loan.issue_date }}</td>
+                    <td>{{ loan.due_date }}</td>
+                    <td>{{ loan.return_date or '-' }}</td>
+                    <td>{{ loan.status }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5">No borrowing history found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+        function searchBooks() {
+            let input = document.getElementById("bookSearch");
+            let filter = input.value.toLowerCase();
+            let rows = document.querySelectorAll("#bookTable tbody tr");
+
+            for (let row of rows) {
+                if (row.innerText.toLowerCase().includes(filter)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

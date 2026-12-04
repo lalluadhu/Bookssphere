@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booksphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="gateway-page">
+
+    <div class="gateway-container">
+
+        <h1>📚 BookSphere</h1>
+<p>Smart Library Management System</p>
+<p>Explore. Borrow. Discover.</p>
+
+        <div class="portal-cards">
+
+            <div class="portal-card">
+                <div class="portal-icon">🛡️</div>
+                <h2>Admin Portal</h2>
+                <p>Manage books, members and library operations.</p>
+                <a href="/admin-login" class="admin-btn">
+                    Admin Login
+                </a>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">🎓</div>
+                <h2>Student Portal</h2>
+                <p>Explore books and view your borrowing history.</p>
+                <a href="/student-login" class="student-btn">
+                    Student Login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

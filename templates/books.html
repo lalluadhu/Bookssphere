@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">    
+        <h2>📚 Booksphere</h2>
+        <a href="/admin">Dashboard</a>
+        <a href="/books" class="active">Books</a>
+       <a href="/members">Members</a>
+       <a href="/issue">Issue Book</a>
+        <a href="/return">Return Book</a>
+        <a href="/loans">Loan History</a>
+        <form action="/logout" method="POST">
+    <button class="logout-btn">Logout</button>
+</form>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Books Management</h1>
+        <p>View and search all library books</p>
+
+        <input type="text" id="searchInput"
+               placeholder="Search books..."
+               onkeyup="searchBooks()">
+
+        <div class="table-container">
+            <table id="booksTable">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Language</th>
+                        <th>Price (₹)</th>
+                        <th>Total Copies</th>
+                        <th>Available Copies</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>{{ book.book_id }}</td>
+                        <td>{{ book.Title }}</td>
+                        <td>{{ book.Author }}</td>
+                        <td>{{ book.category }}</td>
+                        <td>{{ book.language }}</td>
+                        <td>{{ book.price }}</td>
+                        <td>{{ book.total_copies }}</td>
+                        <td>{{ book.available_copies }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function searchBooks() {
+            let input = document.getElementById("searchInput");
+            let filter = input.value.toLowerCase();
+            let rows = document.querySelectorAll("#booksTable tbody tr");
+
+            rows.forEach(function(row) {
+                let text = row.textContent.toLowerCase();
+
+                if (text.includes(filter)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

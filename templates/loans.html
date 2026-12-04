@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>📚 Booksphere</h2>
+        <a href="/admin">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/members">Members</a>
+        <a href="/issue">Issue Book</a>
+        <a href="/return">Return Book</a>
+        <a href="/loans" class="active">Loan History</a>
+        <form action="/logout" method="POST">
+    <button class="logout-btn">Logout</button>
+</form>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Loan History</h1>
+        <p>View all borrowed and returned books</p>
+
+        <input type="text" id="searchInput"
+               placeholder="Search loan history..."
+               onkeyup="searchLoans()">
+
+        <div class="table-container">
+            <table id="loansTable">
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Book Title</th>
+                        <th>Member Name</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for loan in loans %}
+                    <tr>
+                        <td>{{ loan.loan_id }}</td>
+                        <td>{{ loan.Title }}</td>
+                        <td>{{ loan.member_name }}</td>
+                        <td>{{ loan.issue_date }}</td>
+                        <td>{{ loan.due_date }}</td>
+                        <td>{{ loan.return_date or '-' }}</td>
+                        <td>
+                            <span class="{{ loan.status | lower }}">
+                                {{ loan.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function searchLoans() {
+            let filter = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll("#loansTable tbody tr");
+
+            rows.forEach(function(row) {
+                if (row.textContent.toLowerCase().includes(filter)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

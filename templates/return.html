@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Return Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>📚 Booksphere</h2>
+        <a href="/admin">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/members">Members</a>
+        <a href="/issue">Issue Book</a>
+        <a href="/return" class="active">Return Book</a>
+       <a href="/loans">Loan History</a>
+       <form action="/logout" method="POST">
+    <button class="logout-btn">Logout</button>
+</form>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Return Book</h1>
+        <p>Return borrowed books to the library</p>
+
+        <div class="form-container">
+
+            <form method="POST">
+
+                <label>Select Borrowed Book</label>
+
+                <select name="loan_id" required>
+
+                    <option value="">Choose a loan</option>
+
+                    {% for loan in loans %}
+
+                    <option value="{{ loan.loan_id }}">
+                        {{ loan.loan_id }} -
+                        {{ loan.Title }} -
+                        {{ loan.member_name }}
+                        (Due: {{ loan.due_date }})
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label>Return Date</label>
+
+                <input type="date"
+                       name="return_date" required>
+
+                <button type="submit">Return Book</button>
+
+            </form>
+
+            {% if message %}
+                <p class="message">{{ message }}</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
